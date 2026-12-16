@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ورود | هم‌کلاسی</title>
+  <title>ورود به هم‌کلاسی</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <style>
-    * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -18,101 +19,85 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #eaf2ff, #f7faff);
-      color: #172554;
+      background: #eef4ff;
+      font-family: 'Vazirmatn', sans-serif;
     }
 
-    .container {
+    .login-box {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       background: white;
       padding: 30px;
-      border-radius: 22px;
-      box-shadow: 0 15px 45px #1e40af18;
-    }
-
-    .logo {
-      width: 65px;
-      height: 65px;
       border-radius: 20px;
-      background: #e8efff;
-      display: grid;
-      place-items: center;
-      font-size: 32px;
-      margin: 0 auto 12px;
+      box-shadow: 0 10px 35px #17365d18;
     }
 
-    h1 { text-align: center; margin: 5px 0; font-size: 26px; }
-    .subtitle { text-align: center; color: #64748b; font-size: 14px; margin-bottom: 25px; }
+    h1 { text-align: center; color: #173b70; }
+    p { text-align: center; color: #64748b; }
 
-    label { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 7px; }
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+    }
 
     input {
       width: 100%;
       padding: 13px;
-      border: 1px solid #dbe3f0;
-      border-radius: 12px;
-      outline: none;
-      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font: inherit;
     }
-
-    input:focus { border-color: #2563eb; }
 
     button {
       width: 100%;
-      border: none;
+      margin-top: 22px;
       padding: 14px;
-      border-radius: 12px;
+      border: 0;
+      border-radius: 10px;
       background: #2563eb;
       color: white;
-      font-size: 16px;
-      font-weight: 700;
-      margin-top: 22px;
+      font: inherit;
+      font-weight: bold;
       cursor: pointer;
     }
 
     .links {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 18px;
-      font-size: 13px;
-      gap: 10px;
+      margin-top: 20px;
+      text-align: center;
+      line-height: 2.5;
     }
 
-    a { color: #2563eb; text-decoration: none; font-weight: 700; }
-    .message { color: #dc2626; text-align: center; font-size: 13px; margin-top: 12px; }
-    .note { background: #eff6ff; color: #1e40af; padding: 12px; border-radius: 12px; font-size: 12px; line-height: 2; margin-top: 18px; }
+    a { color: #2563eb; text-decoration: none; }
+    #message { color: #dc2626; font-size: 14px; }
   </style>
 </head>
 
 <body>
-  <main class="container">
-    <div class="logo">📚</div>
-    <h1>هم‌کلاسی</h1>
-    <p class="subtitle">ورود به حساب دانش‌آموزی</p>
+  <main class="login-box">
+    <h1>ورود به هم‌کلاسی</h1>
+    <p>به فضای دانش‌آموزی هم‌کلاسی خوش آمدی.</p>
 
     <form onsubmit="login(event)">
       <label for="phone">شماره موبایل</label>
-      <input id="phone" type="tel" inputmode="numeric"
-        placeholder="مثلاً 09123456789" maxlength="11" required>
+      <input id="phone" type="tel" placeholder="09123456789"
+        maxlength="11" required>
 
       <label for="password">رمز عبور</label>
       <input id="password" type="password"
-        placeholder="رمز عبور خود را وارد کنید" required>
+        placeholder="رمز عبور آزمایشی" required>
 
-      <button type="submit">ورود به حساب</button>
+      <p id="message"></p>
+
+      <button type="submit">ورود به سایت</button>
     </form>
 
-    <div class="message" id="message"></div>
-
     <div class="links">
-      <a href="forgot-password.html">فراموشی رمز عبور</a>
-      <a href="register.html">ثبت‌نام جدید</a>
-    </div>
-
-    <div class="note">
-      اگر قبلاً ثبت‌نام کرده‌اید، با شماره موبایل و رمز عبور خود وارد شوید.
-      این صفحه تا اتصال سیستم حساب کاربری، آزمایشی است.
+      <a href="forgot-password.html">رمز عبورم را فراموش کرده‌ام</a>
+      <br>
+      <a href="register.html">هنوز ثبت‌نام نکرده‌ام</a>
+      <br>
+      <a href="index.html">بازگشت به صفحه اصلی</a>
     </div>
   </main>
 
@@ -125,17 +110,17 @@
       const message = document.getElementById('message');
 
       if (!/^09\d{9}$/.test(phone)) {
-        message.textContent = 'شماره موبایل معتبر وارد کنید.';
+        message.textContent = 'شماره موبایل باید ۱۱ رقم و با 09 شروع شود.';
         return;
       }
 
-      if (!password) {
-        message.textContent = 'رمز عبور را وارد کنید.';
+      if (password.length < 6) {
+        message.textContent = 'رمز آزمایشی باید حداقل ۶ حرف یا عدد باشد.';
         return;
       }
 
-      message.textContent =
-        'ورود واقعی هنوز فعال نیست؛ باید سیستم احراز هویت امن متصل شود.';
+      alert('ورود آزمایشی موفق بود! در حال رفتن به انتخاب پایه...');
+      window.location.href = 'grades.html';
     }
   </script>
 </body>

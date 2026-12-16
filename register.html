@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ثبت‌نام | هم‌کلاسی</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,45 +19,45 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, #eaf2ff, #f7faff);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background: linear-gradient(135deg, #dbeafe, #f5eaff, #e0f2fe);
       color: #172554;
     }
 
     .container {
       width: 100%;
       max-width: 470px;
-      background: white;
       padding: 30px;
-      border-radius: 22px;
-      box-shadow: 0 15px 45px rgba(30, 64, 175, .12);
+      background: white;
+      border-radius: 25px;
+      box-shadow: 0 15px 50px #1e3a8a18;
     }
 
     .logo {
-      width: 65px;
-      height: 65px;
-      border-radius: 20px;
-      background: #e8efff;
+      width: 75px;
+      height: 75px;
+      margin: 0 auto 15px;
       display: grid;
       place-items: center;
-      font-size: 32px;
-      margin: 0 auto 12px;
+      border-radius: 23px;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      font-size: 38px;
     }
 
     h1 {
       text-align: center;
-      margin: 5px 0;
-      font-size: 26px;
+      margin: 0;
+      font-size: 27px;
     }
 
     .subtitle {
       text-align: center;
       color: #64748b;
       font-size: 14px;
-      margin-bottom: 25px;
+      margin: 10px 0 25px;
     }
 
     .step {
@@ -65,64 +66,88 @@
 
     .step.active {
       display: block;
+      animation: appear .3s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .progress {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 25px;
+    }
+
+    .progress span {
+      height: 6px;
+      flex: 1;
+      border-radius: 10px;
+      background: #e2e8f0;
+    }
+
+    .progress span.active {
+      background: #6366f1;
     }
 
     label {
       display: block;
-      font-size: 14px;
-      font-weight: 600;
       margin: 15px 0 7px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
-    input, select {
+    input {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: 1px solid #dbe3f0;
-      border-radius: 12px;
+      border-radius: 13px;
       outline: none;
       font-size: 15px;
-      background: #fff;
+      background: #f8fafc;
     }
 
-    input:focus, select:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px #2563eb18;
+    input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px #6366f120;
     }
 
     button {
       width: 100%;
       border: none;
       padding: 14px;
-      border-radius: 12px;
-      background: #2563eb;
+      margin-top: 20px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
       color: white;
       font-size: 16px;
       font-weight: 700;
-      margin-top: 22px;
       cursor: pointer;
     }
 
-    button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
+    button.secondary {
+      background: #eef2ff;
+      color: #4338ca;
+      margin-top: 10px;
     }
 
     .message {
-      margin-top: 13px;
-      font-size: 13px;
+      margin-top: 12px;
       text-align: center;
+      font-size: 13px;
       color: #dc2626;
-      min-height: 20px;
+      line-height: 1.8;
     }
 
     .note {
-      background: #eff6ff;
+      margin-top: 17px;
       padding: 12px;
       border-radius: 12px;
+      background: #eff6ff;
       color: #1e40af;
       font-size: 12px;
       line-height: 2;
-      margin-top: 15px;
     }
 
     .login {
@@ -133,15 +158,9 @@
     }
 
     a {
-      color: #2563eb;
-      text-decoration: none;
+      color: #4f46e5;
       font-weight: 700;
-    }
-
-    .back {
-      background: #eaf0fb;
-      color: #1e40af;
-      margin-top: 10px;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -150,36 +169,27 @@
   <main class="container">
     <div class="logo">📚</div>
     <h1>هم‌کلاسی</h1>
-    <p class="subtitle">ساخت حساب دانش‌آموزی</p>
+    <p class="subtitle">به جمع هم‌کلاسی‌ها خوش آمدی!</p>
 
-    <!-- مرحله اول -->
+    <div class="progress">
+      <span class="active" id="bar1"></span>
+      <span id="bar2"></span>
+      <span id="bar3"></span>
+    </div>
+
+    <!-- مرحله اول: شماره موبایل -->
     <section class="step active" id="step1">
+      <h3>📱 شماره موبایلت رو وارد کن</h3>
+
       <label for="phone">شماره موبایل</label>
       <input id="phone" type="tel" inputmode="numeric"
-        placeholder="مثلاً 09123456789" maxlength="11">
+        placeholder="09123456789" maxlength="11">
 
-      <button onclick="goToVerification()">ادامه و تأیید شماره</button>
+      <button onclick="goToStep2()">ادامه</button>
 
       <div class="note">
-        برای ثبت‌نام، شماره موبایل خود را وارد کنید.
-        ارسال پیامک واقعی پس از اتصال سرویس پیامکی فعال می‌شود.
+        این مرحله فعلاً آزمایشی است. پیامک واقعی هنوز فعال نشده است.
       </div>
     </section>
 
-    <!-- مرحله دوم -->
-    <section class="step" id="step2">
-      <label for="otp">کد تأیید پیامکی</label>
-      <input id="otp" type="text" inputmode="numeric"
-        placeholder="کد دریافتی را وارد کنید" maxlength="6">
-
-      <button onclick="verifyCode()">تأیید کد</button>
-      <button class="back" onclick="showStep(1)">بازگشت</button>
-      <div class="message" id="otpMessage"></div>
-    </section>
-
-    <!-- مرحله سوم -->
-    <section class="step" id="step3">
-      <label for="firstName">نام</label>
-      <input id="firstName" type="text" placeholder="نام شما">
-
-      <label for="lastName">نام خانوادگی</label>
+    <!-- مرحله دو

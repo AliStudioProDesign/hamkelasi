@@ -1,172 +1,216 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>هم‌کلاسی | همراه یادگیری و پیشرفت</title>
+  <meta name="description" content="هم‌کلاسی، فضایی برای ارتباط دانش‌آموزان، پرسش و پاسخ و همکاری آموزشی.">
+
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>هم‌کلاسی</title>
 
-<style>
-body {
-  font-family: 'Vazirmatn', sans-serif !important;
-}
-}
-* {
-  box-sizing: border-box;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-body {
-  margin: 0;
-  font-family: Tahoma, sans-serif;
-  background: #f3f6fc;
-  color: #172554;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-header {
-  background: #102b59;
-  color: white;
-  padding: 22px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-}
+    body {
+      font-family: 'Vazirmatn', sans-serif !important;
+      background: #f5f8ff;
+      color: #172b4d;
+      line-height: 1.9;
+    }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 10px;
-}
+    a {
+      text-decoration: none;
+    }
 
-.hero {
-  text-align: center;
-  padding: 85px 20px;
-  background: linear-gradient(135deg,#102b59,#2563eb);
-  color: white;
-}
+    .container {
+      width: min(1120px, 91%);
+      margin: auto;
+    }
 
-.hero h1 {
-  font-size: 38px;
-}
+    /* نوار بالای سایت */
 
-.hero p {
-  font-size: 18px;
-  line-height: 2;
-}
+    header {
+      background: #ffffff;
+      box-shadow: 0 3px 18px rgba(20, 50, 100, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
 
-.btn {
-  display: inline-block;
-  background: #fbbf24;
-  color: #172554;
-  padding: 14px 28px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 15px;
-}
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-.section {
-  padding: 45px 8%;
-  text-align: center;
-}
+    .logo {
+      color: #174b9b;
+      font-size: 25px;
+      font-weight: 800;
+    }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
-  gap: 20px;
-  margin-top: 30px;
-}
+    .logo span {
+      color: #3184ed;
+    }
 
-.card {
-  background: white;
-  padding: 28px;
-  border-radius: 18px;
-  box-shadow: 0 5px 20px #0000000c;
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
 
-.card h3 {
-  color: #2563eb;
-}
+    .nav-links a {
+      color: #475569;
+      font-size: 14px;
+      font-weight: 600;
+    }
 
-footer {
-  text-align: center;
-  background: #102b59;
-  color: white;
-  padding: 25px;
-  line-height: 2;
-}
-</style>
-</head>
+    .nav-links a:hover {
+      color: #2563eb;
+    }
 
-<body>
+    /* بخش اصلی */
 
-<header>
-  <div class="logo">🎓 هم‌کلاسی</div>
+    .hero {
+      padding: 75px 0;
+      background:
+        radial-gradient(circle at 10% 20%, #dceaff 0, transparent 30%),
+        linear-gradient(135deg, #f7faff, #eaf2ff);
+    }
 
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#grades">پایه‌ها</a>
-    <a href="#about">درباره ما</a>
-  </nav>
-</header>
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 45px;
+    }
 
-<section class="hero" id="home">
-  <h1>به خانواده هم‌کلاسی خوش آمدید</h1>
-  <p>محیطی برای ارتباط، همکاری و همراهی دانش‌آموزان</p>
-  <div class="auth-buttons">
-  <a href="register.html">📝 ثبت‌نام دانش‌آموز</a>
-  <a href="login.html">🔐 ورود به حساب</a>
-</div>
+    .hero-text h1 {
+      font-size: clamp(30px, 4vw, 45px);
+      line-height: 1.6;
+      color: #173b70;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
 
-<style>
-.auth-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 25px auto;
-}
-.auth-buttons a {
-  background: #2563eb;
-  color: white;
-  padding: 13px 22px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: bold;
-}
-</style>
-  <a class="btn" href="#grades">مشاهده پایه‌های تحصیلی</a>
-</section>
+    .hero-text h1 span {
+      color: #2877df;
+    }
 
-<section class="section" id="grades">
-  <h2>پایه تحصیلی خود را انتخاب کنید</h2>
+    .hero-text p {
+      color: #64748b;
+      font-size: 16px;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
 
-  <div class="cards">
-   
-  </div>
-</section>
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
 
-<section class="section" id="about">
-  <h2>درباره هم‌کلاسی</h2>
-  <p>
-    هم‌کلاسی برای ایجاد ارتباط بهتر
-    میان دانش‌آموزان و مدیران طراحی می‌شود.
-  </p>
-</section>
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.2s;
+    }
 
-<footer>
-  <div>هم‌کلاسی | همراه همیشگی دانش‌آموزان</div>
-  <div>طراح: علی احمدی</div>
-</footer>
+    .btn:hover {
+      transform: translateY(-3px);
+    }
 
-</body>
-</html>
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      box-shadow: 0 7px 18px #2563eb35;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #2563eb;
+      border: 1px solid #c9dcff;
+    }
+
+    .hero-image {
+      width: 100%;
+      min-height: 320px;
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 28px;
+      box-shadow: 0 18px 40px #173b7020;
+    }
+
+    /* بخش معرفی */
+
+    .section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 29px;
+      color: #173b70;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #718096;
+      font-size: 15px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 8px 25px #173b700c;
+      border: 1px solid #edf2fa;
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      background: #e9f1ff;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin: 0 auto 15px;
+    }
+
+    .feature-card h3 {
+      color: #214d87;
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .featur
